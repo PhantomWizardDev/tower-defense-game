@@ -1,0 +1,74 @@
+<!--
+ * Program Name: index.html
+ * Author: [REDACTED]
+ * Course: CIDS 325
+ * Date: 11/30/2026
+ * Assignment #2
+ *
+ * Description:
+ * Defines the page structure and user interface elements for the
+ * Tower Defense web game, including player instructions, live game
+ * statistics, the game board container, and tower shop controls.
+ *
+ * Notice: The comments in this file were writted with the help of
+ * Google Gemini. All comments were verified by a human.
+-->
+<!DOCTYPE html>
+<html>
+    <head>
+        <title>Tower Defense</title>
+        <link rel="stylesheet" href="style.css">
+    </head>
+    <body>
+        <h1>Tower Defense Game</h1>
+
+        <!-- Player instructions and auto-save notice -->
+        <div id="instructions">
+            <p>
+                <strong>How to play: Place towers on the grid to defend against
+                incoming enemy waves. Earn gold by defeating enemies, unlock
+                new tower types, and survive Wave 10 to win!</strong>
+            </p>
+            <p>Progess saves automatically</p>
+        </div>
+
+        <!-- Live player resource, wave, and goal status readouts -->
+        <div id="statsContainer">
+            <h2 id="gold">Gold: 100</h2>
+            <p id="wave">Wave: 1</p>
+            <p id="lives">Lives: 20</p>
+            <p id="goalStatus">Goal: Survive Wave 10!</p>
+            <p id="milestoneStatus">
+                Milestone: Reach Wave 3 to unlock Cannons.
+            </p>
+        </div>
+
+        <!-- Dynamic 10x10 grid populated by script.js -->
+        <div id="gameBoard">
+        </div>
+
+        <!-- Tower shop and wave management controls -->
+        <h2>Tower Shop</h2>
+        <p id="archerCount">Archer Towers: 0</p>
+        <p>Archers hit one enemy at a time for 1 damage</p>
+        <button id="archerButton">Select Archer Tower (50 Gold)</button>
+        <br>
+
+        <p id="cannonCount">Cannon Towers: 0</p>
+        <p>Cannons hit all enemies in range for 2 damage but shoot slower</p>
+        <button id="cannonButton" disabled>
+            Select Cannon Tower (150 Gold)
+        </button>
+        <br>
+
+        <button id="startWaveButton">Start Wave</button>
+        <br>
+
+        <button id="resetButton">Reset Game</button>
+        <br>
+
+        <p id="saveStatus"></p>
+
+        <script src="script.js"></script>
+    </body>
+</html>

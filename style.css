@@ -1,0 +1,151 @@
+/*
+ * Program Name: style.css
+ * Author: [REDACTED]
+ * Course: CIDS 325
+ * Date: 11/30/2026
+ * Assignment #2
+ *
+ * Description:
+ * Applies a dark theme, centered layout, 10x10 grid styling, entity
+ * color coding, and button states for the Tower Defense web game.
+ *
+ * Notice: The comments in this file were writted with the help of
+ * Google Gemini. All comments were verified by a human. 
+ */
+
+/*---------------------------------------------------------------------------
+ * Base Page and Typography
+ *---------------------------------------------------------------------------*/
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    background-color: #0F0F0F;
+    font-family: Arial, sans-serif;
+    color: #ffffff;
+    text-align: center;
+    margin: 0;
+    padding: 20px;
+}
+
+p {
+    font-size: 18px;
+}
+
+/*---------------------------------------------------------------------------
+ * Information Panels
+ *---------------------------------------------------------------------------*/
+
+#instructions {
+    background-color: #1e1e1e;
+    padding: 15px;
+    border-radius: 8px;
+    border: 1px solid #333333;
+    max-width: 600px;
+    margin: 0 auto 20px auto;
+}
+
+#statsContainer {
+    background-color: #1e1e1e;
+    padding: 15px;
+    border-radius: 8px;
+    border: 1px solid #333333;
+    max-width: 400px;
+    margin: 0 auto 20px auto;
+}
+
+/*---------------------------------------------------------------------------
+ * Game Grid and Entities
+ *---------------------------------------------------------------------------*/
+
+/* Fixed 10x10 cell grid with gap borders formed by the container background */
+#gameBoard {
+    display: grid;
+    grid-template-columns: repeat(10, 40px);
+    grid-template-rows: repeat(10, 40px);
+    gap: 2px;
+    background-color: #333333;
+    border: 2px solid #555555;
+    border-radius: 8px;
+    margin: 20px auto;
+    width: max-content;
+    padding: 4px;
+}
+
+.cell {
+    background-color: #1a1a1a;
+    border-radius: 4px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 12px;
+    font-weight: bold;
+}
+
+.cell:hover {
+    background-color: #2a2a2a;
+}
+
+/* Prevent tower placement cursor cue on enemy route tiles */
+.cell.path {
+    background-color: #4a3525;
+    cursor: default;
+}
+
+.cell.tower-archer {
+    background-color: #0766da;
+}
+
+.cell.tower-cannon {
+    background-color: #d97706;
+}
+
+/* High-contrast fill so active enemy health values remain easy to read */
+.cell.enemy {
+    background-color: #dc2626;
+}
+
+/*---------------------------------------------------------------------------
+ * Controls and Status Feedback
+ *---------------------------------------------------------------------------*/
+
+button {
+    padding: 8px 16px;
+    font-size: 16px;
+    font-weight: 600;
+    font-family: inherit;
+    background-color: #0f0f0f;
+    color: #ffffff;
+    border: 2px solid #ffffff;
+    border-radius: 8px;
+    cursor: pointer;
+    margin: 5px;
+}
+
+button:hover {
+    background-color: #ffffff;
+    color: #0F0F0F;
+}
+
+button:active {
+    transform: scale(0.98);
+}
+
+/* Keep disabled appearance consistent even while hovered */
+button:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+button:disabled:hover {
+    background-color: #0f0f0f;
+    color: #ffffff;
+}
+
+#saveStatus {
+    font-weight: bold;
+    margin-top: 15px;
+}
